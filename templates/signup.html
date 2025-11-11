@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center,
+                #8B0000 0%,
+                #660000 30%,
+                #330000 60%,
+                #1a0000 100%
+            );
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 1.5rem;
+            color: #fff;
+        }
+        
+        
+        .login-form {
+            background: rgba(26, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 420px;
+            transition: all 0.4s ease;
+        }
+        
+        .login-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.4);
+        }
+        
+        h2 {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+        
+        label {
+            margin-left: -5px;
+         
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.5px;
+        }
+        
+        .form-control {
+            margin-left: -10px;
+            width: 100%;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff3333;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ff3333, #8B0000);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 51, 51, 0.4);
+            background: linear-gradient(135deg, #ff4d4d, #990000);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Glowing border effect */
+        
+        
+        .glow {
+            position: absolute;
+            inset: -1px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, 
+                rgba(255, 51, 51, 0.5),
+                rgba(139, 0, 0, 0.5)
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            filter: blur(8px);
+        }
+        
+        /* Form entrance animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-form {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Background animation */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        body {
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Input field focus line */
+        .form-group::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+          
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .form-group:focus-within::after {
+            transform: scaleX(1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 0, 0, 0.5);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 0, 0, 0.7);
+        }
+        
+        .switch-form {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .switch-form p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .switch-link {
+            color: #ff3333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .switch-link:hover {
+            color: #ff4d4d;
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.3);
+        }
+        
+        .switch-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, #ff3333, transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .switch-link:hover::after {
+            transform: scaleX(1);
+        }
+        .error-message {
+        background: rgba(139, 0, 0, 0.2);
+        border-left: 4px solid #ff3333;
+        color: #ff4d4d;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border-radius: 0 8px 8px 0;
+        font-size: 0.95rem;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Add shake animation for error message */
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+        20%, 40%, 60%, 80% { transform: translateX(4px); }
+    }
+
+    .error-message {
+        animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+        
+        
+        
+            </style>
+</head>
+<body>
+    <form class="login-form" method="POST" action="/signup">
+        <h2>Create Account</h2>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input 
+                type="text" 
+                name="fullname" 
+                class="form-control" 
+                placeholder="Enter your full name" 
+                required
+            >
+            <div class="glow"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input 
+                type="email" 
+                name="email" 
+                class="form-control" 
+                placeholder="Enter your email" 
+                required
+            >
+            <div class="glow"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input 
+                type="password" 
+                name="password" 
+                class="form-control" 
+                placeholder="Create a password" 
+                required
+            >
+            <div class="glow"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input 
+                type="password" 
+                name="confirm_password" 
+                class="form-control" 
+                placeholder="Confirm your password" 
+                required
+            >
+            <div class="glow"></div>
+        </div>
+
+        <button type="submit" class="btn">Sign Up</button>
+        
+        <div class="switch-form">
+            <p>Already have an account?</p>
+            <a href="{{ url_for('home') }}" class="switch-link">Sign In</a>
+        </div>
+    </form>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const password = document.querySelector('input[name="password"]').value;
+            const confirmPassword = document.querySelector('input[name="confirm_password"]').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert("Passwords do not match!");
+                return;
+            }
+
+            const fullname = document.querySelector('input[name="fullname"]').value;
+            if (fullname.trim().length < 2) {
+                e.preventDefault();
+                alert("Please enter a valid full name!");
+                return;
+            }
+        });
+    </script>
+</body>
+</html>
